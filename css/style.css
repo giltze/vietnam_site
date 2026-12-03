@@ -216,8 +216,13 @@ td.now .cell { outline: 2px solid var(--ink); outline-offset: 2px; }
 .how-item .ic { font-size: 1.6rem; flex-shrink: 0; width: 48px; height: 48px; border-radius: 12px; background: var(--jade-soft); display: grid; place-items: center; }
 
 .food-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
-.food { background: var(--card); border-radius: 16px; padding: 20px; border: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
-.food .tag { align-self: flex-start; font-size: .75rem; font-weight: 700; color: var(--red); background: var(--red-soft); padding: 3px 10px; border-radius: 99px; }
+.food { background: var(--card); border-radius: 16px; padding: 0 20px 20px; border: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; overflow: hidden; position: relative; }
+.food .f-im { position: relative; margin: 0 -20px 8px; aspect-ratio: 16/10; background: linear-gradient(135deg, var(--red), #e07a4f); overflow: hidden; border-bottom: 4px solid var(--red); }
+.food .f-im img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.food:hover .f-im img { transform: scale(1.05); }
+.food .f-im .fallback { position: absolute; inset: 0; display: grid; place-items: center; font-size: 2.6rem; color: rgba(255,255,255,.75); }
+.food .f-im .h-note { position: absolute; bottom: 8px; inset-inline-end: 10px; background: rgba(10,20,17,.6); color: #fff; font-size: .7rem; padding: 2px 8px; border-radius: 99px; }
+.food .tag { position: absolute; top: 12px; inset-inline-start: 12px; font-size: .78rem; font-weight: 700; color: var(--red); background: rgba(255,255,255,.95); padding: 4px 10px; border-radius: 99px; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
 .food h3 { font-size: 1.08rem; direction: ltr; text-align: right; }
 .food p { font-size: .92rem; color: var(--ink-2); flex: 1; }
 

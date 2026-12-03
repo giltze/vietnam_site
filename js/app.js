@@ -16,18 +16,24 @@ const attrImg = (d, a) => a.img || IMGS[`${d.id}|${a.n}`] || '';
 const heroImg = (d) => d.hero || HEROS[d.id] || attrImg(d, d.attractions[0]);
 const cardImg = (d) => heroImg(d).replace(/\/\d{4}px-/, '/800px-');
 const chapNo = (d) => DESTS.indexOf(d) + 1;
+const FIMG = typeof FOOD_IMG !== 'undefined' ? FOOD_IMG : {};
+// no photo of the place itself → a scenic photo of the destination, rotated so cards differ
+function sceneImg(d, i) {
+  const pool = d.attractions.map(a => attrImg(d, a)).filter(Boolean);
+  return pool.length ? { src: pool[(i * 3 + 1) % pool.length], generic: true } : null;
+}
+const sceneNote = (d) => `<span class="h-note">📍 נוף מ${esc({ halong: 'הא לונג', saigon: 'סייגון', mekong: 'המקונג' }[d.id] || d.name)}</span>`;
+function foodImgHtml(d, f) {
+  const x = f.img ? { src: f.img } : FIMG[`${d.id}|${f.n}`] || sceneImg(d, d.food.indexOf(f) + 2);
+  if (!x) return '<span class="fallback">🍜</span>';
+  return '<span class="fallback">🍜</span>' + img(x.src, f.n, 'style="position:relative"')
+    + (x.dish ? `<span class="h-note">🍜 המנה: ${esc(f.dish)}</span>` : x.generic ? sceneNote(d) : '');
+}
 const HIMG = typeof HOTEL_IMG !== 'undefined' ? HOTEL_IMG : {};
 function hotelImgHtml(d, h) {
-  let x = h.img ? { src: h.img } : HIMG[`${d.id}|${h.n}`];
-  if (!x) {
-    // no photo of the hotel itself → a scenic photo of the destination, rotated so cards differ
-    const pool = d.attractions.map(a => attrImg(d, a)).filter(Boolean);
-    const i = d.hotels.indexOf(h);
-    if (pool.length) x = { src: pool[(i * 3 + 1) % pool.length], generic: true };
-  }
+  const x = h.img ? { src: h.img } : HIMG[`${d.id}|${h.n}`] || sceneImg(d, d.hotels.indexOf(h));
   if (!x) return '<span class="fallback">🏨</span>';
-  return '<span class="fallback">🏨</span>' + img(x.src, h.n, 'style="position:relative"')
-    + (x.generic ? `<span class="h-note">📍 נוף מ${esc({ halong: 'הא לונג', saigon: 'סייגון', mekong: 'המקונג' }[d.id] || d.name)}</span>` : '');
+  return '<span class="fallback">🏨</span>' + img(x.src, h.n, 'style="position:relative"') + (x.generic ? sceneNote(d) : '');
 }
 const img = (src, alt, extra = '') => src
   ? `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()" ${extra}>`
@@ -292,7 +298,7 @@ function renderDest(id, sub) {
       <div class="food-grid">
         ${d.food.map(f => `
           <div class="food">
-            <span class="tag">${esc(f.dish)}</span>
+            <div class="f-im">${foodImgHtml(d, f)}<span class="tag">${esc(f.dish)}</span></div>
             <h3>${esc(f.n)}</h3>
             <p>${esc(f.d)}</p>
             <div><a class="chip red" href="${maps(f.n, d.en)}" target="_blank" rel="noopener">📍 פתחו במפה וביקורות</a></div>
