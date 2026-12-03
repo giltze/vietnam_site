@@ -30,7 +30,7 @@ function renderHome(scrollTo) {
     ${img(HEROS.halong || '', 'מפרץ הא לונג', 'loading="eager" fetchpriority="high"')}
     <div class="wrap fade-in">
       <span class="eyebrow">🏮 מדריך מאת ${esc(SITE.blogger)} · בלוגר טיולים</span>
-      <h1>ויאטנם — המדריך המלא<br><em>עם גיל צמח</em></h1>
+      <h1>ויאטנם<br><em>המדריך המלא</em></h1>
       <p class="lead">${DESTS.length} יעדים, ${totalAttr} אטרקציות, המסעדות והמלונות שאני באמת ממליץ עליהם — ודרכי הגעה ועונות לכל יעד. מהרי הצפון ועד חופי פו קוק.</p>
       <div class="cta-row">
         <a class="btn btn-red" href="#/toc">לכל היעדים ←</a>
@@ -205,7 +205,7 @@ function renderDest(id, sub) {
   const d = DESTS.find(x => x.id === id);
   if (!d) return renderHome();
   const i = DESTS.indexOf(d), prev = DESTS[i - 1], next = DESTS[i + 1];
-  document.title = `${d.name} (${d.en}) — אטרקציות, מסעדות ומלונות | ויאטנם — המדריך המלא עם גיל צמח`;
+  document.title = `${d.name} (${d.en}) — אטרקציות, מסעדות ומלונות | ויאטנם — המדריך המלא`;
 
   $app.innerHTML = `
   <section class="hero d-hero">
@@ -347,7 +347,7 @@ function route() {
     if (view === lastView && parts[2]) { document.getElementById(parts[2])?.scrollIntoView(); return; }
     lastView = view; renderDest(parts[1], parts[2]);
   } else {
-    document.title = 'ויאטנם — המדריך המלא עם גיל צמח | כל היעדים, האטרקציות, המסעדות והמלונות';
+    document.title = 'ויאטנם — המדריך המלא | כל היעדים, האטרקציות, המסעדות והמלונות';
     if (lastView === 'home' && parts[0]) { document.getElementById(parts[0])?.scrollIntoView(); return; }
     lastView = 'home'; renderHome(parts[0]);
   }

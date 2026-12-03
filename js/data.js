@@ -6,7 +6,7 @@
 
 const SITE = {
   blogger: 'גיל צמח',
-  brand: 'ויאטנם — המדריך המלא עם גיל צמח',
+  brand: 'ויאטנם — המדריך המלא',
   agodaCid: '1925990',                 // מזהה השותפים שלך ב-Agoda (כמו באתר תאילנד)
   whatsapp: 'https://chat.whatsapp.com/IplifPVtX0gDkMVyO98v2x',   // קבוצת הייעוץ בוואטסאפ
 };
