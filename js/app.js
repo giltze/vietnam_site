@@ -171,10 +171,10 @@ function ctaBand() {
   <div class="cta-band">
     <div>
       <h2>מתכננים טיול לוייטנאם?</h2>
-      <p>יש שאלה על המסלול, או צריכים עזרה בתכנון? דברו איתי — אשמח לעזור.</p>
+      <p>הצטרפו לקבוצת הייעוץ בוואטסאפ — שאלות על המסלול, טיפים ועדכונים מהשטח.</p>
     </div>
     <div class="cta-row">
-      <a class="btn btn-red" href="${esc(SITE.whatsapp)}" target="_blank" rel="noopener">💬 דברו איתי</a>
+      <a class="btn btn-red" href="${esc(SITE.whatsapp)}" target="_blank" rel="noopener">💬 לקבוצת הייעוץ בוואטסאפ</a>
     </div>
   </div>`;
 }
