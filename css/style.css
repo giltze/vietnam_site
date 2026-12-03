@@ -225,11 +225,15 @@ td.now .cell { outline: 2px solid var(--ink); outline-offset: 2px; }
 .tier-filter button { border: 1px solid var(--line); background: var(--card); padding: 8px 16px; border-radius: 99px; font-weight: 600; font-size: .9rem; }
 .tier-filter button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
 .hotel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; margin-top: 18px; }
-.hotel { background: var(--card); border-radius: 16px; padding: 20px; border: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; position: relative; overflow: hidden; }
-.hotel::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--jade); }
-.hotel[data-t="3"]::before { background: var(--gold); }
-.hotel[data-t="1"]::before { background: #7fb3a3; }
-.hotel .tier { font-size: .8rem; font-weight: 700; color: var(--muted); }
+.hotel { background: var(--card); border-radius: 16px; padding: 0 20px 20px; border: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; position: relative; overflow: hidden; }
+.hotel .h-im { position: relative; margin: 0 -20px 8px; aspect-ratio: 16/10; background: linear-gradient(135deg, var(--jade), var(--jade-2)); overflow: hidden; border-bottom: 4px solid var(--jade); }
+.hotel[data-t="3"] .h-im { border-bottom-color: var(--gold); }
+.hotel[data-t="1"] .h-im { border-bottom-color: #7fb3a3; }
+.hotel .h-im img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.hotel:hover .h-im img { transform: scale(1.05); }
+.hotel .h-im .fallback { position: absolute; inset: 0; display: grid; place-items: center; font-size: 2.6rem; color: rgba(255,255,255,.7); }
+.hotel .tier { position: absolute; top: 12px; inset-inline-start: 12px; background: rgba(255,255,255,.94); color: var(--ink); font-size: .78rem; font-weight: 700; padding: 4px 10px; border-radius: 99px; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+.hotel .h-note { position: absolute; bottom: 8px; inset-inline-end: 10px; background: rgba(10,20,17,.6); color: #fff; font-size: .7rem; padding: 2px 8px; border-radius: 99px; }
 .hotel h3 { font-size: 1.08rem; direction: ltr; text-align: right; }
 .hotel p { font-size: .92rem; color: var(--ink-2); flex: 1; }
 .hotel .links { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }

@@ -16,6 +16,19 @@ const attrImg = (d, a) => a.img || IMGS[`${d.id}|${a.n}`] || '';
 const heroImg = (d) => d.hero || HEROS[d.id] || attrImg(d, d.attractions[0]);
 const cardImg = (d) => heroImg(d).replace(/\/\d{4}px-/, '/800px-');
 const chapNo = (d) => DESTS.indexOf(d) + 1;
+const HIMG = typeof HOTEL_IMG !== 'undefined' ? HOTEL_IMG : {};
+function hotelImgHtml(d, h) {
+  let x = h.img ? { src: h.img } : HIMG[`${d.id}|${h.n}`];
+  if (!x) {
+    // no photo of the hotel itself → a scenic photo of the destination, rotated so cards differ
+    const pool = d.attractions.map(a => attrImg(d, a)).filter(Boolean);
+    const i = d.hotels.indexOf(h);
+    if (pool.length) x = { src: pool[(i * 3 + 1) % pool.length], generic: true };
+  }
+  if (!x) return '<span class="fallback">🏨</span>';
+  return '<span class="fallback">🏨</span>' + img(x.src, h.n, 'style="position:relative"')
+    + (x.generic ? `<span class="h-note">📍 נוף מ${esc({ halong: 'הא לונג', saigon: 'סייגון', mekong: 'המקונג' }[d.id] || d.name)}</span>` : '');
+}
 const img = (src, alt, extra = '') => src
   ? `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()" ${extra}>`
   : '';
@@ -302,7 +315,7 @@ function renderDest(id, sub) {
       <div class="hotel-grid" id="hotels">
         ${d.hotels.map(h => `
           <div class="hotel" data-t="${h.t}">
-            <span class="tier">${TIERS[h.t]}</span>
+            <div class="h-im">${hotelImgHtml(d, h)}<span class="tier">${TIERS[h.t]}</span></div>
             <h3>${esc(h.n)}</h3>
             <p>${esc(h.d)}</p>
             <div class="links">
