@@ -31,7 +31,7 @@ function renderHome(scrollTo) {
     <div class="wrap fade-in">
       <span class="eyebrow">🏮 מדריך מאת ${esc(SITE.blogger)} · בלוגר טיולים</span>
       <h1>וייטנאם.<br><em>המדריך המלא.</em></h1>
-      <p class="lead">${DESTS.length} פרקים, ${totalAttr} אטרקציות, המסעדות והמלונות שאני באמת ממליץ עליהם — ודרכי הגעה ועונות לכל יעד. מהרי הצפון ועד חופי פו קוק.</p>
+      <p class="lead">${DESTS.length} יעדים, ${totalAttr} אטרקציות, המסעדות והמלונות שאני באמת ממליץ עליהם — ודרכי הגעה ועונות לכל יעד. מהרי הצפון ועד חופי פו קוק.</p>
       <div class="cta-row">
         <a class="btn btn-red" href="#/toc">לכל היעדים ←</a>
         <a class="btn btn-ghost" href="#/routes">מסלולים מוכנים</a>
@@ -51,8 +51,8 @@ function renderHome(scrollTo) {
         <div class="photo">🧭</div>
         <div>
           <h2>היי, אני ${esc(SITE.blogger)} — וזה המדריך שהייתי רוצה לקבל לפני הטיול הראשון שלי.</h2>
-          <p>חרשתי את וייטנאם מצפון לדרום: ישנתי על ספינות בהא לונג, רכבתי על אופנוע בלופ של הא ג׳יאנג, אכלתי פו ברחוב בשש בבוקר והזמנתי חליפה בהוי אן. כל מה שלמדתי — האטרקציות ששוות, המלכודות שכדאי לדלג עליהן, איפה אוכלים ואיפה ישנים — מסודר כאן כספר: כל יעד הוא פרק.</p>
-          <p>בכל פרק תמצאו את הטיפ האישי שלי, מפות לכל מקום, ודרכי הגעה מדויקות.</p>
+          <p>חרשתי את וייטנאם מצפון לדרום: ישנתי על ספינות בהא לונג, רכבתי על אופנוע בלופ של הא ג׳יאנג, אכלתי פו ברחוב בשש בבוקר והזמנתי חליפה בהוי אן. כל מה שלמדתי — האטרקציות ששוות, המלכודות שכדאי לדלג עליהן, איפה אוכלים ואיפה ישנים — מסודר כאן יעד אחרי יעד.</p>
+          <p>בכל יעד תמצאו את הטיפ האישי שלי, מפות לכל מקום, ודרכי הגעה מדויקות.</p>
           <div class="badges">
             <span class="badge">📍 ${DESTS.length} יעדים</span>
             <span class="badge">📸 ${totalAttr} אטרקציות</span>
@@ -67,8 +67,8 @@ function renderHome(scrollTo) {
       <div class="sec-head">
         <div>
           <div class="num">יעדים</div>
-          <h2>מצפון לדרום — פרק לכל יעד</h2>
-          <p>הפרקים מסודרים לפי המסלול הטבעי של הטיול, מהאנוי ועד פו קוק. לחצו על יעד לכל המידע.</p>
+          <h2>כל היעדים — מצפון לדרום</h2>
+          <p>היעדים מסודרים לפי המסלול הטבעי של הטיול, מהאנוי ועד פו קוק. לחצו על יעד לכל המידע.</p>
         </div>
         <div class="search" style="flex:1;min-width:260px">
           <input id="q" type="search" placeholder="חפשו אטרקציה, מסעדה או מלון…" autocomplete="off" />
@@ -84,7 +84,7 @@ function renderHome(scrollTo) {
                 ${img(cardImg(d), d.name)}
                 <span class="meta">${d.attractions.length} אטרקציות · ${esc(d.days)}</span>
                 <div class="inner">
-                  <div class="n">פרק ${chapNo(d)}</div>
+                  <div class="n">יעד ${chapNo(d)}</div>
                   <h4>${esc(d.name)}</h4>
                   <p>${esc(d.tagline)}</p>
                 </div>
@@ -92,7 +92,7 @@ function renderHome(scrollTo) {
           </div>
         </div>`).join('')}
       <div class="toc-region">
-        <h3>פרקי עזר</h3>
+        <h3>מידע שימושי</h3>
         <div class="guide-links">
           <a class="glink" href="#/seasons"><span class="ic">🌦️</span><span>מתי לטוס<small>עונות לפי אזור וחודש</small></span></a>
           <a class="glink" href="#/routes"><span class="ic">🗺️</span><span>מסלולים מומלצים<small>שבועיים, 3 שבועות, חודש</small></span></a>
@@ -124,7 +124,7 @@ function renderHome(scrollTo) {
       <div class="sec-head"><div>
         <div class="num">מסלולים</div>
         <h2>מסלולים מוכנים</h2>
-        <p>שלושה מסלולים שבניתי ובדקתי בשטח. לחצו על כל עצירה כדי לקפוץ לפרק שלה.</p>
+        <p>שלושה מסלולים שבניתי ובדקתי בשטח. לחצו על כל עצירה כדי לקפוץ ליעד.</p>
       </div></div>
       <div class="itins">
         ${ITINERARIES.map(it => `
@@ -184,7 +184,7 @@ const INDEX = DESTS.flatMap(d => [
   ...d.attractions.map(a => ({ d, kind: '📸 אטרקציה', t: a.he, s: a.n, im: attrImg(d, a), hash: `#/d/${d.id}/attractions` })),
   ...d.food.map(f => ({ d, kind: '🍜 אוכל', t: f.n, s: f.dish, hash: `#/d/${d.id}/eat` })),
   ...d.hotels.map(h => ({ d, kind: '🏨 מלון', t: h.n, s: TIERS[h.t], hash: `#/d/${d.id}/sleep` })),
-  { d, kind: '📖 פרק', t: d.name, s: d.en, im: cardImg(d), hash: `#/d/${d.id}` },
+  { d, kind: '📍 יעד', t: d.name, s: d.en, im: cardImg(d), hash: `#/d/${d.id}` },
 ]);
 function bindSearch() {
   const q = document.getElementById('q'), out = document.getElementById('results');
@@ -212,7 +212,7 @@ function renderDest(id, sub) {
     ${img(heroImg(d), d.name, 'loading="eager" fetchpriority="high"')}
     <div class="wrap fade-in">
       <div class="crumbs"><a href="#/">דף הבית</a> › <a href="#/toc">יעדים</a> › ${REGIONS[d.region]}</div>
-      <span class="eyebrow">פרק ${chapNo(d)} מתוך ${DESTS.length}</span>
+      <span class="eyebrow">יעד ${chapNo(d)} מתוך ${DESTS.length}</span>
       <h1>${esc(d.name)}</h1>
       <p class="lead">${esc(d.tagline)}</p>
     </div>
@@ -315,8 +315,8 @@ function renderDest(id, sub) {
     </section>
 
     <div class="chapter-nav">
-      ${prev ? `<a href="#/d/${prev.id}"><small>→ הפרק הקודם · פרק ${chapNo(prev)}</small><b>${esc(prev.name)}</b></a>` : `<a href="#/toc"><small>→ חזרה</small><b>יעדים</b></a>`}
-      ${next ? `<a class="next" href="#/d/${next.id}"><small>הפרק הבא · פרק ${chapNo(next)} ←</small><b>${esc(next.name)}</b></a>` : `<a class="next" href="#/routes"><small>סיימתם את כל הפרקים ←</small><b>מסלולים מומלצים</b></a>`}
+      ${prev ? `<a href="#/d/${prev.id}"><small>→ היעד הקודם · יעד ${chapNo(prev)}</small><b>${esc(prev.name)}</b></a>` : `<a href="#/toc"><small>→ חזרה</small><b>יעדים</b></a>`}
+      ${next ? `<a class="next" href="#/d/${next.id}"><small>היעד הבא · יעד ${chapNo(next)} ←</small><b>${esc(next.name)}</b></a>` : `<a class="next" href="#/routes"><small>סיימתם את כל היעדים ←</small><b>מסלולים מומלצים</b></a>`}
     </div>
 
     ${ctaBand()}
