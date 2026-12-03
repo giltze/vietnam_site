@@ -33,7 +33,7 @@ function renderHome(scrollTo) {
       <h1>וייטנאם.<br><em>המדריך המלא.</em></h1>
       <p class="lead">${DESTS.length} פרקים, ${totalAttr} אטרקציות, המסעדות והמלונות שאני באמת ממליץ עליהם — ודרכי הגעה ועונות לכל יעד. מהרי הצפון ועד חופי פו קוק.</p>
       <div class="cta-row">
-        <a class="btn btn-red" href="#/toc">לראשי הפרקים ←</a>
+        <a class="btn btn-red" href="#/toc">לכל היעדים ←</a>
         <a class="btn btn-ghost" href="#/routes">מסלולים מוכנים</a>
       </div>
     </div>
@@ -66,7 +66,7 @@ function renderHome(scrollTo) {
     <section class="block" id="toc">
       <div class="sec-head">
         <div>
-          <div class="num">ראשי פרקים</div>
+          <div class="num">יעדים</div>
           <h2>מצפון לדרום — פרק לכל יעד</h2>
           <p>הפרקים מסודרים לפי המסלול הטבעי של הטיול, מהאנוי ועד פו קוק. לחצו על יעד לכל המידע.</p>
         </div>
@@ -211,7 +211,7 @@ function renderDest(id, sub) {
   <section class="hero d-hero">
     ${img(heroImg(d), d.name, 'loading="eager" fetchpriority="high"')}
     <div class="wrap fade-in">
-      <div class="crumbs"><a href="#/">דף הבית</a> › <a href="#/toc">ראשי פרקים</a> › ${REGIONS[d.region]}</div>
+      <div class="crumbs"><a href="#/">דף הבית</a> › <a href="#/toc">יעדים</a> › ${REGIONS[d.region]}</div>
       <span class="eyebrow">פרק ${chapNo(d)} מתוך ${DESTS.length}</span>
       <h1>${esc(d.name)}</h1>
       <p class="lead">${esc(d.tagline)}</p>
@@ -315,7 +315,7 @@ function renderDest(id, sub) {
     </section>
 
     <div class="chapter-nav">
-      ${prev ? `<a href="#/d/${prev.id}"><small>→ הפרק הקודם · פרק ${chapNo(prev)}</small><b>${esc(prev.name)}</b></a>` : `<a href="#/toc"><small>→ חזרה</small><b>ראשי פרקים</b></a>`}
+      ${prev ? `<a href="#/d/${prev.id}"><small>→ הפרק הקודם · פרק ${chapNo(prev)}</small><b>${esc(prev.name)}</b></a>` : `<a href="#/toc"><small>→ חזרה</small><b>יעדים</b></a>`}
       ${next ? `<a class="next" href="#/d/${next.id}"><small>הפרק הבא · פרק ${chapNo(next)} ←</small><b>${esc(next.name)}</b></a>` : `<a class="next" href="#/routes"><small>סיימתם את כל הפרקים ←</small><b>מסלולים מומלצים</b></a>`}
     </div>
 
