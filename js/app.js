@@ -14,7 +14,7 @@ const agodaCity = (d) => `https://www.agoda.com/city/${AGODA_CITY[d.id]}.html?ci
 const agodaHotel = (d, h) => h.agoda || agodaCity(d);
 const attrImg = (d, a) => a.img || IMGS[`${d.id}|${a.n}`] || '';
 const heroImg = (d) => d.hero || HEROS[d.id] || attrImg(d, d.attractions[0]);
-const cardImg = (d) => heroImg(d).replace(/\/\d{4}px-/, '/800px-');
+const cardImg = (d) => heroImg(d).replace(/\/\d{4}px-/, '/960px-');
 const chapNo = (d) => DESTS.indexOf(d) + 1;
 const FIMG = typeof FOOD_IMG !== 'undefined' ? FOOD_IMG : {};
 // no photo of the place itself → a scenic photo of the destination, rotated so cards differ
